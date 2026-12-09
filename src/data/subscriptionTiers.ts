@@ -19,12 +19,24 @@ const YEARLY_ONLY_BENEFITS: SubscriptionBenefit[] = [
   { id: 'yearly-badge', label: '"Yearly Member" badge on your profile', type: 'feature-unlock' },
 ];
 
-export const MONTHLY_PRICE = { amount: 9, currency: 'USD', billingPeriod: 'month' as const };
-export const YEARLY_PRICE = { amount: 79, currency: 'USD', billingPeriod: 'year' as const };
+/** Yearly plan: Rp121.081 per month x 12 months. */
+export const YEARLY_MONTHLY_EQUIVALENT = 121081;
 
-/** One-time "pay as you go" bundle: a fixed number of trip-match generations that never expire. */
+export const MONTHLY_PRICE = { amount: 146952, currency: 'IDR', billingPeriod: 'month' as const };
+export const YEARLY_PRICE = {
+  amount: YEARLY_MONTHLY_EQUIVALENT * 12,
+  currency: 'IDR',
+  billingPeriod: 'year' as const,
+};
+
+/** Formats a Rupiah amount with dot thousand separators and every digit, e.g. Rp146.952. */
+export function formatRupiah(amount: number): string {
+  return `Rp${Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+}
+
+/** "Pay as you go" bundle: a fixed number of trip-match generations that never expire. */
 export const PAY_AS_YOU_GO_BUNDLE_SIZE = 10;
-export const PAY_AS_YOU_GO_PRICE = { amount: 15, currency: 'USD' };
+export const PAY_AS_YOU_GO_PRICE = { amount: 275880, currency: 'IDR' };
 
 export const PAY_AS_YOU_GO_BENEFITS: SubscriptionBenefit[] = [
   { id: 'payg-matches', label: `${PAY_AS_YOU_GO_BUNDLE_SIZE} trip generations`, type: 'quota', value: `${PAY_AS_YOU_GO_BUNDLE_SIZE}` },
@@ -32,18 +44,11 @@ export const PAY_AS_YOU_GO_BENEFITS: SubscriptionBenefit[] = [
   { id: 'payg-full-access', label: 'Full Questionnaire, Chatbot, Edit & Save access', type: 'feature-unlock' },
 ];
 
-function yearlySavingsNote(): string {
-  const costPaidMonthly = MONTHLY_PRICE.amount * 12;
-  const savings = costPaidMonthly - YEARLY_PRICE.amount;
-  const percent = Math.round((savings / costPaidMonthly) * 100);
-  return `Save $${savings} (${percent}%) vs paying monthly`;
-}
-
 export const SUBSCRIPTION_TIERS: SubscriptionTier[] = [
   {
     id: 'free',
     name: 'Free',
-    price: { amount: 0, currency: 'USD', billingPeriod: null },
+    price: { amount: 0, currency: 'IDR', billingPeriod: null },
     benefits: FREE_BENEFITS,
   },
   {
@@ -61,7 +66,6 @@ export const SUBSCRIPTION_TIERS: SubscriptionTier[] = [
       ...MONTHLY_ONLY_BENEFITS,
       ...YEARLY_ONLY_BENEFITS,
     ],
-    savingsNote: yearlySavingsNote(),
   },
 ];
 

@@ -9,6 +9,8 @@ import UpgradeModal from '../components/UpgradeModal';
 import { useSubscription } from '../context/SubscriptionContext';
 import {
   PAY_AS_YOU_GO_BENEFITS,
+  YEARLY_MONTHLY_EQUIVALENT,
+  formatRupiah,
   PAY_AS_YOU_GO_BUNDLE_SIZE,
   PAY_AS_YOU_GO_PRICE,
   SUBSCRIPTION_TIERS,
@@ -83,7 +85,7 @@ export default function Profile() {
               </div>
               <div className="text-right">
                 <p className="font-display text-2xl text-ocean-mid">
-                  ${currentTier.price.amount}
+                  {formatRupiah(currentTier.price.amount)}
                   <span className="text-sm text-ink/60">
                     {currentTier.price.billingPeriod === 'month' ? ' / mo' : ' / yr'}
                   </span>
@@ -184,8 +186,7 @@ export default function Profile() {
               <div className="border border-ink/10 bg-white shadow-sm flex flex-col rounded-3xl p-5">
                 <h3 className="font-display text-xl">{PAY_AS_YOU_GO_BUNDLE_SIZE} trip matches</h3>
                 <p className="mt-1 text-2xl font-semibold text-ocean-mid">
-                  ${PAY_AS_YOU_GO_PRICE.amount}
-                  <span className="text-sm font-normal text-ink/60"> one-time</span>
+                  {formatRupiah(PAY_AS_YOU_GO_PRICE.amount)}
                 </p>
                 <ul className="mt-4 flex-1 space-y-2">
                   {PAY_AS_YOU_GO_BENEFITS.map((b) => (
@@ -220,14 +221,9 @@ export default function Profile() {
                         : 'border border-ink/10 bg-white shadow-sm'
                   }`}
                 >
-                  {isYearly && tier.savingsNote && (
-                    <span className="mb-2 inline-block w-fit rounded-full bg-gold-accent px-2.5 py-1 text-xs font-bold text-ink">
-                      {tier.savingsNote}
-                    </span>
-                  )}
                   <h3 className="font-display text-xl">{tier.name}</h3>
                   <p className="mt-1 text-2xl font-semibold text-ocean-mid">
-                    ${tier.price.amount}
+                    {formatRupiah(tier.price.amount)}
                     {tier.price.billingPeriod && (
                       <span className="text-sm font-normal text-ink/60">
                         {' '}
@@ -235,6 +231,9 @@ export default function Profile() {
                       </span>
                     )}
                   </p>
+                  {isYearly && (
+                    <p className="mt-1 text-xs text-ink/60">{formatRupiah(YEARLY_MONTHLY_EQUIVALENT)} × 12</p>
+                  )}
                   <ul className="mt-4 flex-1 space-y-2">
                     {tier.benefits.map((b) => (
                       <li key={b.id} className="flex items-start gap-2 text-xs text-ink/80 sm:text-sm">
