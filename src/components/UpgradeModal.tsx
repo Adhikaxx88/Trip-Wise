@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Button from './Button';
 import Modal from './Modal';
-import { getTier } from '../data/subscriptionTiers';
+import { YEARLY_MONTHLY_EQUIVALENT, formatRupiah, getTier } from '../data/subscriptionTiers';
 import { useSubscription } from '../context/SubscriptionContext';
 
 interface UpgradeModalProps {
@@ -59,9 +59,9 @@ export default function UpgradeModal({ tierId, onClose }: UpgradeModalProps) {
         Upgrade to {targetTier.name}
       </h2>
       <p className="mt-2 text-sm text-ink/60">
-        ${targetTier.price.amount}
+        {formatRupiah(targetTier.price.amount)}
         {targetTier.price.billingPeriod === 'month' ? ' / month' : ' / year'}
-        {targetTier.savingsNote ? ` — ${targetTier.savingsNote}` : ''}
+        {targetTier.id === 'yearly' ? ` (${formatRupiah(YEARLY_MONTHLY_EQUIVALENT)} × 12)` : ''}
       </p>
 
       <ul className="mt-4 space-y-2">

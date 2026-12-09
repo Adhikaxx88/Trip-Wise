@@ -166,7 +166,6 @@ export interface SubscriptionTier {
   name: string;
   price: { amount: number; currency: string; billingPeriod: 'month' | 'year' | null };
   benefits: SubscriptionBenefit[];
-  savingsNote?: string;
 }
 
 export interface SubscriptionState {

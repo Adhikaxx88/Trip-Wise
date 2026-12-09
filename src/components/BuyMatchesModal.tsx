@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Button from './Button';
 import Modal from './Modal';
-import { PAY_AS_YOU_GO_BENEFITS, PAY_AS_YOU_GO_BUNDLE_SIZE, PAY_AS_YOU_GO_PRICE } from '../data/subscriptionTiers';
+import { formatRupiah, PAY_AS_YOU_GO_BENEFITS, PAY_AS_YOU_GO_BUNDLE_SIZE, PAY_AS_YOU_GO_PRICE } from '../data/subscriptionTiers';
 import { useSubscription } from '../context/SubscriptionContext';
 
 interface BuyMatchesModalProps {
@@ -48,7 +48,7 @@ export default function BuyMatchesModal({ onClose }: BuyMatchesModalProps) {
         Buy {PAY_AS_YOU_GO_BUNDLE_SIZE} matches
       </h2>
       <p className="mt-2 text-sm text-ink/60">
-        ${PAY_AS_YOU_GO_PRICE.amount} one-time payment — no subscription required
+        {formatRupiah(PAY_AS_YOU_GO_PRICE.amount)} — no subscription required
       </p>
 
       <ul className="mt-4 space-y-2">
